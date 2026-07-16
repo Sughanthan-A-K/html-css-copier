@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML CSS Copier</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      width: 280px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      color: #1f2937;
+    }
+    
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #1e1e1e;
+        color: #f9fafb;
+      }
+    }
+
+    .error-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .icon {
+      font-size: 32px;
+      margin-bottom: 4px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #6b7280;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      p {
+        color: #9ca3af;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- This UI is only shown if the URL is restricted -->
+  <style>
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      animation: spin 1.5s linear infinite;
+    }
+  </style>
+  <div class="error-container" id="errorUI" style="display: none;">
+    <div class="icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+    </div>
+    <h3>Restricted Page</h3>
+    <p>This page doesn't allow browser extensions to access its content.</p>
+    <p style="margin-top: 4px; font-weight: 500;">Please open a normal webpage and try again.</p>
+  </div>
+  
+  <div class="error-container" id="loadingUI">
+    <div class="icon">
+      <svg class="spinner" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+      </svg>
+    </div>
+    <h3>Page Loading</h3>
+    <p>Please wait for the page to finish loading before selecting elements.</p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
