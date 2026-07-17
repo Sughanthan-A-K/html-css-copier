@@ -458,7 +458,7 @@
                 dragMoved = true;
                 this.resetIdleTimer();
                 if (this.setPetState(5)) {
-                  this.setRobotFace('Â° Â°'); // Surprise at start
+                  this.setRobotFace('° °'); // Surprise at start
                 }
               }
             }
@@ -475,9 +475,9 @@
             
             const speed = Math.sqrt(dragVelocityX**2 + dragVelocityY**2);
             if (this.currentPetState === 5) {
-               if (speed > 1.5) this.setRobotFace('Â° Â°'); // Fast
+               if (speed > 1.5) this.setRobotFace('° °'); // Fast
                else if (speed > 0.2) this.setRobotFace('o o'); // Slow
-               else this.setRobotFace('â€¢ â€¢'); // Stopped
+               else this.setRobotFace('• •'); // Stopped
             }
             
             // Transform the face opposite to drag direction (inertia effect)
@@ -525,7 +525,7 @@
               }
               
               if (this.currentPetState === 5) {
-                this.playSequence(['^ ^', 'â€¢ â€¢'], 300, () => this.setPetState(0));
+                this.playSequence(['^ ^', '• •'], 300, () => this.setPetState(0));
               }
             }
           };
@@ -561,13 +561,13 @@
         // Hover Reactions
         this.fabContainer.addEventListener('mouseenter', () => {
           if (!this.isDragging && this.robotAwake && this.setPetState(4)) {
-            this.playSequence(['- -', 'Â° Â°'], 150);
+            this.playSequence(['- -', '° °'], 150);
           }
         });
         this.fabContainer.addEventListener('mouseleave', () => {
           if (this.currentPetState === 4) {
             this.currentPetState = 0;
-            this.playSequence(['- -', 'â€¢ â€¢'], 150);
+            this.playSequence(['- -', '• •'], 150);
           }
         });
       }
@@ -727,7 +727,7 @@
       this.lastInteractionTime = Date.now();
       if (this.currentMood === 'SLEEPY' && this.robotAwake) {
         this.currentMood = Math.random() > 0.5 ? 'HAPPY' : 'CURIOUS';
-        this.playSequence(['- -', 'Â° Â°', 'â€¢á´—â€¢'], 250);
+        this.playSequence(['- -', '° °', '•ᴗ•'], 250);
       }
     },
 
@@ -736,10 +736,10 @@
       if (this.speechBubble) this.speechBubble.remove();
       
       const pools = {
-        greeting: ['Hi!', 'Hello!', 'Hey!', 'ðŸ‘‹'],
+        greeting: ['Hi!', 'Hello!', 'Hey!', '👋'],
         thinking: ['Hmm...', '...', '?'],
         happy: ['Yay!', ':)', 'Nice!'],
-        sleepy: ['zZ...', 'ðŸ˜´'],
+        sleepy: ['zZ...', '😴'],
         curious: ['Oh?', 'Hmm?']
       };
       
@@ -839,7 +839,7 @@
             }
             this.robotAwake = true; // Must be true so playSequence/setPetState work normally
             this.isResuming = true; // Any future popup toggle will be a resume
-            this.playSequence(['- -', '~ ~', 'â€¢ â€¢', '^ ^', 'â€¢ â€¢'], 300, () => {
+            this.playSequence(['- -', '~ ~', '• •', '^ ^', '• •'], 300, () => {
               this.triggerEventLoop();
               this.triggerMoodLoop();
               this.triggerBlinkLoop();
@@ -863,14 +863,14 @@
           const faceEl = this.fabContainer.querySelector('.ecc-fab-face');
           if (faceEl) {
             const currentFace = faceEl.textContent;
-            if (currentFace === 'â€¢ â€¢' || currentFace === ' ') {
+            if (currentFace === '• •' || currentFace === ' ') {
               const blinks = [
                 ['- -', currentFace], // normal blink
                 ['- -', currentFace, '- -', currentFace], // double blink
                 ['. .', currentFace], // close eyes briefly (breathe)
-                ['o â€¢', currentFace], // glance left
-                ['â€¢ o', currentFace], // glance right
-                ['Â° â€¢', currentFace]  // slightly tilt eyes
+                ['o •', currentFace], // glance left
+                ['• o', currentFace], // glance right
+                ['° •', currentFace]  // slightly tilt eyes
               ];
               const pick = Math.floor(Math.random() * blinks.length);
               this.playSequence(blinks[pick], 150);
@@ -924,7 +924,7 @@
           } else {
             // 40% Sleepy events
             if (this.setPetState(1)) {
-              const events = [['â€¢ â€¢', '- -', '~ ~'], ['â€¢ â€¢', '~ ~', 'zZ.']];
+              const events = [['• •', '- -', '~ ~'], ['• •', '~ ~', 'zZ.']];
               let pick = Math.floor(Math.random() * events.length);
               while (pick === this.lastSpecialEvent) pick = Math.floor(Math.random() * events.length);
               this.lastSpecialEvent = pick;
@@ -938,69 +938,69 @@
             // Hi! Greeting (every few minutes minimum)
             this.lastGreetingTime = Date.now();
             if (this.setPetState(1)) {
-              const greetText = this.pickRandom(['Hi!', 'Hello!', 'Hey!', 'ðŸ‘‹'], this.speechHistory, 5);
+              const greetText = this.pickRandom(['Hi!', 'Hello!', 'Hey!', '👋'], this.speechHistory, 5);
               this.playSequence(['^ ^'], 300, () => {
                 this.showSpeechBubble(greetText);
-                setTimeout(() => { if (this.currentPetState === 1) this.playSequence(['â€¢ â€¢'], 300, () => this.setPetState(0)); }, 2500);
+                setTimeout(() => { if (this.currentPetState === 1) this.playSequence(['• •'], 300, () => this.setPetState(0)); }, 2500);
               });
             }
           } else if (rand < 0.60) {
             // Happy events
             if (this.setPetState(1)) {
-              const events = [['â€¢ â€¢', '- -', '^ ^'], ['â€¢ â€¢', 'â€¢á´—â€¢'], ['â€¢ â€¢', '^ ^', 'Â° Â°', '^ ^']];
+              const events = [['• •', '- -', '^ ^'], ['• •', '•ᴗ•'], ['• •', '^ ^', '° °', '^ ^']];
               let pick = Math.floor(Math.random() * events.length);
               while (pick === this.lastSpecialEvent) pick = Math.floor(Math.random() * events.length);
               this.lastSpecialEvent = pick;
               this.playSequence(events[pick], 350, () => {
-                setTimeout(() => { if (this.currentPetState === 1) this.playSequence(['â€¢ â€¢'], 300, () => this.setPetState(0)); }, 5000 + Math.random() * 3000);
+                setTimeout(() => { if (this.currentPetState === 1) this.playSequence(['• •'], 300, () => this.setPetState(0)); }, 5000 + Math.random() * 3000);
               });
             }
           } else {
             const faceEl = this.fabContainer.querySelector('.ecc-fab-face');
-            if (faceEl && faceEl.textContent !== 'â€¢ â€¢') this.playSequence(['â€¢ â€¢'], 250);
+            if (faceEl && faceEl.textContent !== '• •') this.playSequence(['• •'], 250);
           }
         } else if (this.currentMood === 'CURIOUS') {
           if (rand < 0.40) {
             // 40% Interest in Cursor
             this.isInterestedInCursor = true;
             if (this.setPetState(3)) {
-              this.setRobotFace('â€¢ â€¢');
+              this.setRobotFace('• •');
               setTimeout(() => { this.isInterestedInCursor = false; if (this.currentPetState === 3) this.setPetState(0); }, 6000);
             }
           } else if (rand < 0.80) {
             // 40% Curious events
             if (this.setPetState(1)) {
-              const events = [['â€¢ â€¢', '- -', 'Â° Â°'], ['â€¢ â€¢', 'o o'], ['â€¢ â€¢', '- â€¢']];
+              const events = [['• •', '- -', '° °'], ['• •', 'o o'], ['• •', '- •']];
               let pick = Math.floor(Math.random() * events.length);
               while (pick === this.lastSpecialEvent) pick = Math.floor(Math.random() * events.length);
               this.lastSpecialEvent = pick;
               this.playSequence(events[pick], 350, () => {
-                setTimeout(() => { if (this.currentPetState === 1) this.playSequence(['â€¢ â€¢'], 300, () => this.setPetState(0)); }, 5000 + Math.random() * 3000);
+                setTimeout(() => { if (this.currentPetState === 1) this.playSequence(['• •'], 300, () => this.setPetState(0)); }, 5000 + Math.random() * 3000);
               });
             }
           } else {
             const faceEl = this.fabContainer.querySelector('.ecc-fab-face');
-            if (faceEl && faceEl.textContent !== 'â€¢ â€¢') this.playSequence(['â€¢ â€¢'], 250);
+            if (faceEl && faceEl.textContent !== '• •') this.playSequence(['• •'], 250);
           }
         } else {
           // CALM MOOD
           if (rand < 0.20) {
             // Calm events
             if (this.setPetState(1)) {
-              const events = [['â€¢ â€¢', 'â—‰ â—‰'], ['â€¢ â€¢', '- -', '~ ~']];
+              const events = [['• •', '◉ ◉'], ['• •', '- -', '~ ~']];
               let pick = Math.floor(Math.random() * events.length);
               while (pick === this.lastSpecialEvent) pick = Math.floor(Math.random() * events.length);
               this.lastSpecialEvent = pick;
               this.playSequence(events[pick], 350, () => {
-                setTimeout(() => { if (this.currentPetState === 1) this.playSequence(['â€¢ â€¢'], 300, () => this.setPetState(0)); }, 5000 + Math.random() * 3000);
+                setTimeout(() => { if (this.currentPetState === 1) this.playSequence(['• •'], 300, () => this.setPetState(0)); }, 5000 + Math.random() * 3000);
               });
             }
           } else {
-            // 80% Idle Resting (Switch between â€¢ â€¢ and < >)
+            // 80% Idle Resting (Switch between • • and < >)
             const faceEl = this.fabContainer.querySelector('.ecc-fab-face');
             if (faceEl) {
               const currentFace = faceEl.textContent;
-              const targetFace = Math.random() > 0.5 ? 'â€¢ â€¢' : ' ';
+              const targetFace = Math.random() > 0.5 ? '• •' : ' ';
               if (currentFace !== targetFace) {
                 this.playSequence([targetFace], 250);
               }
@@ -1035,7 +1035,7 @@
             this.mouseSpamCounter = 0;
             if (this.setPetState(2)) {
               this.isInterestedInCursor = false;
-              this.playSequence(['@ @', '@ @', 'x x', 'x x', 'x x', '- -', '- -', 'â€¢ â€¢', 'â€¢á´—â€¢', 'â€¢ â€¢'], 600, () => {
+              this.playSequence(['@ @', '@ @', 'x x', 'x x', 'x x', '- -', '- -', '• •', '•ᴗ•', '• •'], 600, () => {
                 if (this.currentPetState === 2) this.setPetState(0);
               });
             }
@@ -1048,7 +1048,7 @@
         if (!this.isInterestedInCursor && this.currentPetState !== 3) return;
         
         if (this.setPetState(3)) {
-          this.setRobotFace('â€¢ â€¢'); // Eyes open for tracking
+          this.setRobotFace('• •'); // Eyes open for tracking
         }
         
         // Reset tracking state timeout

@@ -54,7 +54,7 @@
         <h3>Keyboard Controls</h3>
         <ul>
           <li><strong>Alt + C</strong> = Launch Extension</li>
-          <li><strong>â†‘ / â†“</strong> = Navigate DOM & Menus</li>
+          <li><strong>↑ / ↓</strong> = Navigate DOM & Menus</li>
           <li><strong>Tab / Shift+Tab</strong> = Navigate Menus</li>
           <li><strong>Enter / Space</strong> = Copy / Select / Toggle</li>
           <li><strong>ESC</strong> = Close Popup / Exit Mode</li>
@@ -167,7 +167,7 @@
       starsMessage.style.fontWeight = '500';
       starsMessage.style.color = 'var(--ecc-primary)';
       starsMessage.style.marginBottom = '6px';
-      starsMessage.textContent = 'Hit these Twinkles what you feel using this Extension ðŸ§šâ€â™‚ï¸';
+      starsMessage.textContent = 'Hit these Twinkles what you feel using this Extension 🧚‍♂️';
 
       const emojiDisplay = document.createElement('div');
       emojiDisplay.style.fontSize = '32px';
@@ -176,7 +176,7 @@
       emojiDisplay.style.alignItems = 'center';
       emojiDisplay.style.justifyContent = 'center';
       emojiDisplay.style.transition = 'transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-      emojiDisplay.textContent = 'ðŸ˜Ž'; // default fun emoji
+      emojiDisplay.textContent = '😎'; // default fun emoji
       
       const starsContainer = document.createElement('div');
       starsContainer.className = 'ecc-feedback-stars';
@@ -184,11 +184,11 @@
       let currentRating = 0; // 0 means unselected
       
       const reactions = {
-        1: 'ðŸ˜',
-        2: 'ðŸ˜‰',
-        3: 'ðŸ˜‹',
-        4: 'ðŸ˜œ',
-        5: 'ðŸ¤ª'
+        1: '😠',
+        2: '😉',
+        3: '😋',
+        4: '😜',
+        5: '🤪'
       };
       
       const validateSendButton = () => {
@@ -225,7 +225,7 @@
         if (rating > 0) {
           emojiDisplay.textContent = reactions[rating];
         } else {
-          emojiDisplay.textContent = 'ðŸ˜Ž';
+          emojiDisplay.textContent = '😎';
         }
         
         emojiDisplay.style.transform = 'scale(1.4)';
@@ -236,7 +236,7 @@
       for (let i = 1; i <= 5; i++) {
         const star = document.createElement('div');
         star.className = 'ecc-feedback-star';
-        star.textContent = 'â˜…';
+        star.textContent = '★';
         star.onclick = () => updateRating(i);
         starsContainer.appendChild(star);
       }
@@ -289,14 +289,14 @@
       
       const sendAction = async () => {
         const subject = `${typeSelect.value} - HTML CSS Copier`;
-        const ratingStr = currentRating > 0 ? `${'â­'.repeat(currentRating)} ${reactions[currentRating]}` : 'No rating provided';
+        const ratingStr = currentRating > 0 ? `${'⭐'.repeat(currentRating)} ${reactions[currentRating]}` : 'No rating provided';
         const bodyText = messageArea.value.trim();
         const browserMatch = navigator.userAgent.match(/(Chrome|Firefox|Edg)\/[\d\.]+/);
         const browserStr = browserMatch ? browserMatch[0].replace('Edg', 'Edge') : 'Unknown Browser';
         
-        let msg = `ðŸš€ Incoming Transmission! A wild user appeared and dropped some feedback for you:\n\n`;
+        let msg = `🚀 Incoming Transmission! A wild user appeared and dropped some feedback for you:\n\n`;
         msg += `Rating for your Work!\n${ratingStr}\n\n`;
-        msg += `Message\nðŸ“£ See Mr. Developer:\n${bodyText || 'No message provided'}\n\n`;
+        msg += `Message\n📣 See Mr. Developer:\n${bodyText || 'No message provided'}\n\n`;
         msg += `Tools info:\nExtension Version: 1.0.0\nBrowser: ${browserStr}`;
         
         if (typeSelect.value === 'Bug Report' && !bodyText.includes('Expected Result')) {

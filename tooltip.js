@@ -21,8 +21,8 @@
         <div style="font-size: 12px; color: #9ca3af; margin-bottom: 12px;">Level ${currentLevel} / ${totalLevels}</div>
         
         <div style="font-size: 12px; line-height: 1.6;">
-          <div style="display: flex; gap: 8px;"><span>ðŸ–±ï¸</span><span>Shift + Wheel = Parent / Child</span></div>
-          <div style="display: flex; gap: 8px; margin-top: 4px;"><span>âŒ¨ï¸</span><span>â†‘ â†“ = Parent / Child</span></div>
+          <div style="display: flex; gap: 8px;"><span>🖱️</span><span>Shift + Wheel = Parent / Child</span></div>
+          <div style="display: flex; gap: 8px; margin-top: 4px;"><span>⌨️</span><span>↑ ↓ = Parent / Child</span></div>
           <div style="margin-top: 8px; color: #9ca3af;">Click / Enter = Select</div>
           <div style="color: #9ca3af;">Esc / Right-Click = Cancel</div>
         </div>
@@ -37,7 +37,7 @@
         <div style="font-size: 12px; line-height: 1.6;">
           Hover to highlight<br>
           Shift + Wheel = Parent / Child<br>
-          â†‘ â†“ = Navigate<br>
+          ↑ ↓ = Navigate<br>
           Click / Enter = Select<br>
           Esc / Right-Click = Cancel
         </div>
