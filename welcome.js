@@ -184,7 +184,7 @@
       let currentRating = 0; // 0 means unselected
       
       const reactions = {
-        1: '😠',
+        1: '😏',
         2: '😉',
         3: '😋',
         4: '😜',
