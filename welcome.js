@@ -65,6 +65,11 @@
         <p><strong>Human Read:</strong> Best for manual inspection and debugging. Code is well-spaced and readable.</p>
         <p><strong>AI Read:</strong> Best for ChatGPT, Gemini, Claude, and Copilot. It strips all unnecessary spaces and newlines to dramatically reduce prompt size and save tokens.</p>
         
+        <div style="background-color: rgba(217, 119, 6, 0.1); padding: 12px; border-radius: 8px; margin: 16px 0; border: 1px solid rgba(217, 119, 6, 0.3);">
+          <h3 style="margin-top: 0; color: #d97706; margin-bottom: 8px;">Limitations</h3>
+          <p style="margin-bottom: 0;"><strong>HTML & CSS extraction is not supported on Canvas-based content or Preview pages because these pages do not expose standard HTML elements that can be copied.</strong></p>
+        </div>
+        
         <hr style="border: 0; border-top: 1px solid var(--ecc-border); margin: 24px 0;">
         
         <div style="font-size: 13px; color: var(--ecc-text-secondary); line-height: 1.6;">
@@ -88,6 +93,9 @@
       closeBtn.onclick = () => {
         if (isFirstTime) {
           chrome.storage.local.set({ introShown: true });
+          if (window.EccContent && window.EccContent.enterSelectionMode) {
+            window.EccContent.enterSelectionMode();
+          }
         }
         this.remove();
       };
@@ -109,6 +117,12 @@
         if (e.key === 'Escape') {
           e.preventDefault();
           e.stopPropagation();
+          if (isFirstTime) {
+            chrome.storage.local.set({ introShown: true });
+            if (window.EccContent && window.EccContent.enterSelectionMode) {
+              window.EccContent.enterSelectionMode();
+            }
+          }
           this.remove();
         }
       });
@@ -372,6 +386,12 @@
         if (e.key === 'Escape') {
           e.preventDefault();
           e.stopPropagation();
+          if (isFirstTime) {
+            chrome.storage.local.set({ introShown: true });
+            if (window.EccContent && window.EccContent.enterSelectionMode) {
+              window.EccContent.enterSelectionMode();
+            }
+          }
           this.remove();
         }
       });

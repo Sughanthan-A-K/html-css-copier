@@ -12,16 +12,28 @@
 
   chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "toggleSelectionMode") {
-      if (isSelectionMode) exitSelectionMode();
-      else enterSelectionMode();
+      chrome.storage.local.set({ isEccActive: true });
+      chrome.storage.local.get(['introShown'], function(result) {
+        if (!result.introShown && window.EccWelcome) {
+          window.EccWelcome.show(true);
+        } else {
+          if (isSelectionMode) exitSelectionMode();
+          else enterSelectionMode();
+        }
+      });
     }
   });
 
-  chrome.storage.local.get(['introShown'], function(result) {
-    if (!result.introShown && window.EccWelcome) {
-      window.EccWelcome.show(true);
+  window.EccContent = {
+    enterSelectionMode: () => {
+      if (!isSelectionMode) {
+        enterSelectionMode();
+        if (window.EccClipboard) {
+          window.EccClipboard.showToast('Selection mode is activated.');
+        }
+      }
     }
-  });
+  };
 
   function enterSelectionMode() {
     isSelectionMode = true;
